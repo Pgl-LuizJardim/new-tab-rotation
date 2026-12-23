@@ -74,7 +74,7 @@ th{background:var(--navy);color:#fff;font-weight:600}
 td:not(:first-child),th:not(:first-child){text-align:center;width:22%}
 .y{color:#0e9f6e;font-weight:700}.n{color:var(--mute)}
 
-.plans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .plan{border:1px solid var(--line);border-radius:14px;padding:24px;display:flex;flex-direction:column}
 .plan.best{border:2px solid var(--cyan);background:var(--soft)}
 .plan h3{margin:0 0 4px;font-size:18px}
@@ -97,7 +97,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 28px;padding-block:24px}
 footer a{color:#fff}
 :focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
 
-@media(max-width:900px){.hero .wrap,.two{grid-template-columns:minmax(0,1fr)}.plans{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.hero .wrap,.two{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){section{padding-block:52px}.steps,.plans{grid-template-columns:minmax(0,1fr)}th,td{padding:12px 10px;font-size:15px}.tab{font-size:11px;padding:6px}}
 @media(prefers-reduced-motion:reduce){.pane,.tab{transition:none}.timer i.run{animation:none}}
 </style>
@@ -183,7 +183,7 @@ footer a{color:#fff}
   <div id="billing">
     <h2>Billing and refunds</h2>
     <p>Monthly and yearly plans renew automatically until you cancel. You can cancel at any time from the extension, with no fee.</p>
-    <p>If Premium does not work for you, ask for a full refund within 14 days of your first payment or of your lifetime purchase. Renewals can be refunded within 14 days if Premium was not used after the renewal.</p>
+    <p>If Premium does not work for you, ask for a full refund within 14 days of your first payment. Renewals can be refunded within 14 days if Premium was not used after the renewal.</p>
     <p>To ask for a refund, contact us with the email you paid with.</p>
   </div>
 </div></section>
@@ -208,8 +208,7 @@ footer a{color:#fff}
   const plans = [
     { name: 'Free', price: '$0', per: 'forever', items: ['Up to 3 pages', 'Display time and refresh per tab', 'Fullscreen and auto start'] },
     { name: 'Monthly', price: '$2.99', per: 'per month', items: ['Unlimited pages', 'Schedule by hours and weekdays', 'Cancel anytime'] },
-    { name: 'Yearly', price: '$24.99', per: 'per year, about $2.08 a month', items: ['Everything in Monthly', 'Save 30% compared with monthly'], tag: 'Best value', best: true },
-    { name: 'Lifetime', price: '$49.99', per: 'one payment', items: ['Everything in Premium', 'No subscription', 'Good for company screens'] }
+    { name: 'Yearly', price: '$24.99', per: 'per year, about $2.08 a month', items: ['Everything in Monthly', 'Save 30% compared with monthly'], tag: 'Best value', best: true }
   ];
   document.getElementById('plans').innerHTML = plans.map(p => `
     <div class="plan${p.best ? ' best' : ''}">${p.tag ? `<span class="tag">${p.tag}</span>` : ''}
