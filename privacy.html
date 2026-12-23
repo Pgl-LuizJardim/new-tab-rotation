@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>New Tab Rotation privacy policy</title>
+<meta name="claude:search" content="Privacy policy for the New Tab Rotation browser extension. A single readable document explaining what data the extension stores locally, what the ExtensionPay payment service receives for Premium users, and how to request deletion. Formal legal-style text page with a short summary at the top.">
+<link rel="icon" href="icon128.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&family=Sofia+Sans+Condensed:wght@800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#08162c);--ink:light-dark(#0f1f36,#e8f0fa);--mute:light-dark(#4d5d74,#a9b9cf);--line:light-dark(#dfe6ef,#1f3557);--acc:light-dark(#0f6f9e,#22c3e6);--band:#0b2147}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+header{background:var(--band);color:#fff}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+header .wrap{padding-block:56px 40px}
+h1{font:800 clamp(36px,7vw,52px)/1.05 "Sofia Sans Condensed",sans-serif;margin:0 0 12px}
+header p{margin:0;font-size:16px;opacity:.95}
+.sum{border-bottom:1px solid var(--line);padding-block:28px}
+.sum ul{margin:0;padding-left:1.2em}
+.sum li{margin:6px 0}
+.sum strong{color:var(--acc)}
+h2{font:800 28px/1.1 "Sofia Sans Condensed",sans-serif;margin:40px 0 10px}
+h3{font-size:17px;margin:22px 0 4px}
+table{width:100%;border-collapse:collapse;font-size:15px;margin:10px 0}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600}
+a{color:var(--acc)}
+code{font-size:14px;overflow-wrap:anywhere}
+footer{border-top:1px solid var(--line);margin-top:48px;padding-block:24px 48px;color:var(--mute);font-size:14px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header><div class="wrap"><p><a href="index.html" style="color:#fff">← New Tab Rotation</a></p>
+<h1>New Tab Rotation privacy policy</h1>
+<p>Effective date: December 23, 2026 · Applies to the New Tab Rotation extension for Microsoft Edge and Google Chrome, version 1.1.0 and later.</p>
+</div></header>
+
+<main class="wrap">
+<section class="sum">
+<ul>
+<li>Your URLs and settings <strong>stay in your browser</strong>. They are never sent to us or to anyone else.</li>
+<li>The extension has <strong>no analytics, no tracking and no ads</strong>, and it does not read the content of the pages it rotates.</li>
+<li>Only if you buy Premium, your email and payment are handled by <strong>ExtensionPay and Stripe</strong>. We never see your card number.</li>
+<li>We do <strong>not sell</strong> or share your data for advertising, and we do not use it for any purpose other than running the extension.</li>
+</ul>
+</section>
+
+<h2>1. Data stored on your device</h2>
+<p>The extension saves the following in your browser's local extension storage (<code>chrome.storage.local</code>) so it can work and remember your choices after a restart:</p>
+<table class="stack">
+<thead><tr><th>Data</th><th>Why</th></tr></thead>
+<tbody>
+<tr><td>URLs you add, display times and reload intervals</td><td>To know which pages to rotate and for how long.</td></tr>
+<tr><td>Options: fullscreen, start with browser, schedule hours and days</td><td>To apply your settings.</td></tr>
+<tr><td>Rotation state (window and tab IDs, timers)</td><td>To keep the rotation running while it is active.</td></tr>
+<tr><td>Last known Premium status (yes or no)</td><td>So Premium features keep working when you are offline.</td></tr>
+</tbody>
+</table>
+<p>This data does not leave your device. It is deleted when you uninstall the extension.</p>
+
+<h2>2. Premium payments (ExtensionPay and Stripe)</h2>
+<p>Premium is sold through <a href="https://extensionpay.com">ExtensionPay</a>, a payment service for browser extensions, which processes payments with <a href="https://stripe.com/privacy">Stripe</a>.</p>
+<h3>For every user</h3>
+<p>To check whether Premium is active, the extension contacts <code>extensionpay.com</code> with a random identifier created by the ExtensionPay library. The identifier is not linked to your name or browsing. It is stored in your browser's extension storage and may be synced across your devices if browser sync is turned on. No URLs, settings or page content are sent.</p>
+<h3>Only if you buy or log in</h3>
+<p>When you choose a plan, you enter your email address and payment details on pages run by ExtensionPay and Stripe, not by the extension. Stripe processes the card. We receive only your email address, the plan you chose and the status of your payment or subscription, and we use them only to provide Premium and to answer support requests. We never receive your full card number.</p>
+<p>ExtensionPay and Stripe handle this information under their own privacy policies.</p>
+
+<h2>3. Permissions</h2>
+<table class="stack">
+<thead><tr><th>Permission</th><th>Use</th></tr></thead>
+<tbody>
+<tr><td><code>storage</code></td><td>Saves your settings and the Premium status on your device.</td></tr>
+<tr><td><code>alarms</code></td><td>Runs the timers that switch and reload tabs.</td></tr>
+<tr><td><code>tabs</code></td><td>Opens, switches and reloads the tabs in the rotation window.</td></tr>
+</tbody>
+</table>
+<p>The extension does not read, change or collect the content of the websites you display.</p>
+
+<h2>4. Sharing and sale of data</h2>
+<p>We do not sell, rent or trade personal data. We do not use it for advertising, for creditworthiness or lending decisions, or for any purpose unrelated to the extension. Data is shared only with ExtensionPay and Stripe, as described above, or when required by law.</p>
+
+<h2>5. Keeping and deleting data</h2>
+<p>Local data is removed when you uninstall the extension. To delete the payment account linked to your email, contact us as shown below. Stripe may keep transaction records for as long as the law requires.</p>
+
+<h2>6. Your rights</h2>
+<p>Depending on where you live, laws such as Brazil's LGPD and the EU's GDPR give you the right to access, correct or delete your personal data and to object to its processing. To exercise these rights, contact us as shown below.</p>
+
+<h2>7. Children</h2>
+<p>The extension is not directed to children under 13, and we do not knowingly collect their personal data.</p>
+
+<h2>8. Changes to this policy</h2>
+<p>If this policy changes, we will update this page and its effective date. Important changes will also be noted in the extension's store listing.</p>
+
+<h2>9. Contact</h2>
+<p>For privacy questions or deletion requests, see the <a href="index.html#contact">Contact section</a> of the New Tab Rotation website, or use the developer contact details on the extension's page in the Microsoft Edge Add-ons store or the Chrome Web Store.</p>
+
+<footer>New Tab Rotation · Privacy policy · Effective December 23, 2026</footer>
+</main>
+</body>
+</html>

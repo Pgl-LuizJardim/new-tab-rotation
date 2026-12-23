@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>New Tab Rotation</title>
+<meta name="claude:search" content="Product website for New Tab Rotation, a browser extension for Microsoft Edge and Google Chrome that rotates tabs automatically on dashboards, TVs and monitoring screens. Shows an animated browser mock-up cycling through dashboards, the features, free and Premium plans with prices, FAQ, billing and refund terms, and contact. Landing page in navy and cyan.">
+<meta name="description" content="New Tab Rotation rotates your browser tabs automatically, with per-tab display times and auto refresh. Free, with an optional Premium plan.">
+<link rel="icon" href="icon128.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&family=Sofia+Sans+Condensed:wght@800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#08162c);--ink:light-dark(#0f1f36,#e8f0fa);--mute:light-dark(#4d5d74,#a9b9cf);--line:light-dark(#dfe6ef,#1f3557);--navy:#163a6c;--deep:#0b2147;--cyan:#22c3e6;--soft:light-dark(#f2f7fc,#0d1f3d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+h1,h2{font-family:"Sofia Sans Condensed",sans-serif;font-weight:800;line-height:1.05;margin:0}
+h2{font-size:clamp(32px,5vw,44px);margin-bottom:12px}
+section{padding-block:72px}
+.lead{color:var(--mute);max-width:62ch;margin:0 0 32px}
+
+nav{background:var(--deep);color:#fff}
+nav .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding-block:14px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;text-decoration:none;margin-right:auto}
+.brand img{width:34px;height:34px;border-radius:8px}
+nav a:not(.brand){text-decoration:none;opacity:.85;font-size:15px;padding:10px 0}
+nav a:hover{opacity:1}
+
+.hero{background:var(--deep);color:#fff;padding-block:48px 80px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:48px;align-items:center}
+.hero h1{font-size:clamp(40px,6.5vw,60px);margin-bottom:16px}
+.hero p{color:#c9d8ec;font-size:19px;margin:0 0 28px;max-width:34ch}
+.stores{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:10px;font-weight:600;text-decoration:none;background:var(--cyan);color:#05213b}
+.btn.alt{background:transparent;color:#fff;border:1.5px solid #4f6e99}
+.btn[aria-disabled=true]{cursor:default}
+.note{font-size:14px;color:#9fb4d1;margin-top:14px}
+
+.mock{background:#0f2a52;border-radius:14px;box-shadow:0 30px 60px #0007;overflow:hidden;border:1px solid #2a4a78}
+.tabs{display:flex;gap:4px;padding:10px 10px 0;background:#0a1f40}
+.tab{flex:1;font-size:13px;color:#9fb4d1;background:#12305c;border-radius:8px 8px 0 0;padding:8px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:background .3s,color .3s}
+.tab.on{background:#f4f8fc;color:#0f1f36;font-weight:600}
+.screen{background:#f4f8fc;color:#0f1f36;padding:18px;aspect-ratio:16/9.5;position:relative}
+.pane{position:absolute;inset:18px;display:grid;gap:12px;opacity:0;transition:opacity .5s}
+.pane.on{opacity:1}
+.pane h3{margin:0;font-size:15px}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.kpi{background:#fff;border-radius:8px;padding:10px;box-shadow:0 1px 2px #0001}
+.kpi b{display:block;font:800 clamp(18px,3vw,26px)/1 "Sofia Sans Condensed",sans-serif}
+.kpi span{font-size:12px;color:#5b6b82}
+.bars{display:flex;align-items:flex-end;gap:6px;background:#fff;border-radius:8px;padding:12px;height:100%}
+.bars i{flex:1;background:var(--navy);border-radius:3px 3px 0 0}
+.bars i:nth-child(3n){background:var(--cyan)}
+.rows{background:#fff;border-radius:8px;padding:6px 12px;font-size:13px}
+.rows div{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #e6edf5}
+.rows div:last-child{border:0}
+.ok{color:#11804a;font-weight:600}.warn{color:#c2410c;font-weight:600}
+.timer{height:4px;background:#d6e2ef}
+.timer i{display:block;height:100%;width:0;background:var(--cyan)}
+.timer i.run{animation:fill 4s linear}
+@keyframes fill{to{width:100%}}
+
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;counter-reset:s}
+.steps div{border-top:3px solid var(--cyan);padding-top:16px}
+.steps b{display:block;font-size:19px;margin-bottom:6px}
+.steps p{margin:0;color:var(--mute)}
+
+.compare{background:var(--soft)}
+table{width:100%;border-collapse:collapse;background:var(--bg);border-radius:12px;overflow:hidden}
+th,td{padding:14px 16px;border-bottom:1px solid var(--line);text-align:left}
+th{background:var(--navy);color:#fff;font-weight:600}
+td:not(:first-child),th:not(:first-child){text-align:center;width:22%}
+.y{color:#0e9f6e;font-weight:700}.n{color:var(--mute)}
+
+.plans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.plan{border:1px solid var(--line);border-radius:14px;padding:24px;display:flex;flex-direction:column}
+.plan.best{border:2px solid var(--cyan);background:var(--soft)}
+.plan h3{margin:0 0 4px;font-size:18px}
+.tag{font-size:13px;font-weight:600;color:var(--navy);background:#d7f3fb;border-radius:20px;padding:2px 10px;align-self:flex-start;margin-bottom:10px}
+.price{font:800 44px/1 "Sofia Sans Condensed",sans-serif;margin:10px 0 2px}
+.per{color:var(--mute);font-size:15px;margin-bottom:14px}
+.plan ul{margin:0;padding-left:1.1em;color:var(--mute);font-size:15px}
+.fine{color:var(--mute);font-size:14px;margin-top:20px}
+
+.faq details{border-bottom:1px solid var(--line);padding:16px 0}
+.faq summary{cursor:pointer;font-weight:600;font-size:18px;min-height:32px}
+.faq p{margin:10px 0 0;color:var(--mute);max-width:75ch}
+.two{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:56px}
+
+.contact{background:var(--navy);color:#fff}
+.contact p{color:#c9d8ec;max-width:60ch}
+.contact a{color:var(--cyan)}
+footer{background:var(--deep);color:#9fb4d1;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 28px;padding-block:24px}
+footer a{color:#fff}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+
+@media(max-width:900px){.hero .wrap,.two{grid-template-columns:minmax(0,1fr)}.plans{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){section{padding-block:52px}.steps,.plans{grid-template-columns:minmax(0,1fr)}th,td{padding:12px 10px;font-size:15px}.tab{font-size:11px;padding:6px}}
+@media(prefers-reduced-motion:reduce){.pane,.tab{transition:none}.timer i.run{animation:none}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="brand" href="#top"><img src="icon128.png" alt="">New Tab Rotation</a>
+  <a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="privacy.html">Privacy</a><a href="#contact">Contact</a>
+</div></nav>
+
+<header class="hero" id="top"><div class="wrap">
+  <div>
+    <h1>New Tab Rotation</h1>
+    <p>Automatic tab rotation for dashboards, office TVs and monitoring screens, in Microsoft Edge and Google Chrome.</p>
+    <div class="stores" id="stores"></div>
+    <p class="note">Free to install. Premium is optional.</p>
+  </div>
+  <div class="mock" aria-label="Animated example: a browser window switching between three dashboard tabs">
+    <div class="tabs" id="tabs"><div class="tab">Sales dashboard</div><div class="tab">Server status</div><div class="tab">Support queue</div></div>
+    <div class="timer"><i id="timer"></i></div>
+    <div class="screen">
+      <div class="pane">
+        <h3>Sales this month</h3>
+        <div class="kpis"><div class="kpi"><b>$84.2k</b><span>Revenue</span></div><div class="kpi"><b>312</b><span>Orders</span></div><div class="kpi"><b>+12%</b><span>vs last month</span></div></div>
+        <div class="bars"><i style="height:40%"></i><i style="height:55%"></i><i style="height:48%"></i><i style="height:62%"></i><i style="height:70%"></i><i style="height:66%"></i><i style="height:78%"></i><i style="height:85%"></i><i style="height:80%"></i><i style="height:92%"></i></div>
+      </div>
+      <div class="pane">
+        <h3>Server status</h3>
+        <div class="rows"><div>api-01<span class="ok">Online</span></div><div>api-02<span class="ok">Online</span></div><div>db-main<span class="ok">Online</span></div><div>queue-worker<span class="warn">High load</span></div><div>backup<span class="ok">Online</span></div></div>
+      </div>
+      <div class="pane">
+        <h3>Support queue</h3>
+        <div class="kpis"><div class="kpi"><b>18</b><span>Open tickets</span></div><div class="kpi"><b>4 min</b><span>First reply</span></div><div class="kpi"><b>97%</b><span>Solved today</span></div></div>
+        <div class="bars"><i style="height:70%"></i><i style="height:52%"></i><i style="height:60%"></i><i style="height:35%"></i><i style="height:44%"></i><i style="height:30%"></i><i style="height:26%"></i><i style="height:38%"></i></div>
+      </div>
+    </div>
+  </div>
+</div></header>
+
+<main>
+<section id="features"><div class="wrap">
+  <h2>Set it up once, and the screen runs itself</h2>
+  <p class="lead">Add the pages you want on screen, choose how long each one stays, and start. The extension opens them in their own window and keeps switching and refreshing them.</p>
+  <div class="steps">
+    <div><b>Add your pages</b><p>Paste the URLs of your dashboards, reports or any website.</p></div>
+    <div><b>Choose the timing</b><p>Set how many seconds each tab stays on screen and how often it reloads.</p></div>
+    <div><b>Press Start</b><p>The rotation opens in fullscreen and can start by itself when the browser opens.</p></div>
+  </div>
+</div></section>
+
+<section class="compare"><div class="wrap">
+  <h2>Free and Premium</h2>
+  <p class="lead">The free version covers most single screens. Premium is for larger walls and screens that follow office hours.</p>
+  <table>
+    <thead><tr><th>Feature</th><th>Free</th><th>Premium</th></tr></thead>
+    <tbody>
+      <tr><td>Automatic tab rotation</td><td class="y">Yes</td><td class="y">Yes</td></tr>
+      <tr><td>Display time per tab</td><td class="y">Yes</td><td class="y">Yes</td></tr>
+      <tr><td>Auto refresh per tab</td><td class="y">Yes</td><td class="y">Yes</td></tr>
+      <tr><td>Fullscreen and start with browser</td><td class="y">Yes</td><td class="y">Yes</td></tr>
+      <tr><td>Pages in the rotation</td><td>Up to 3</td><td class="y">Unlimited</td></tr>
+      <tr><td>Schedule by hours and weekdays</td><td class="n">No</td><td class="y">Yes</td></tr>
+    </tbody>
+  </table>
+</div></section>
+
+<section id="pricing"><div class="wrap">
+  <h2>Pricing</h2>
+  <p class="lead">Prices in US dollars. Upgrade from the extension's Settings page whenever you need more.</p>
+  <div class="plans" id="plans"></div>
+  <p class="fine">Payments are processed securely by Stripe through ExtensionPay. Taxes may apply depending on your country.</p>
+</div></section>
+
+<section id="faq" class="faq"><div class="wrap two">
+  <div>
+    <h2>Questions</h2>
+    <details><summary>Do I need an account?</summary><p>No. The free version works right after you install it. You only enter an email if you buy Premium.</p></details>
+    <details><summary>Does the extension read the pages I rotate?</summary><p>No. It only opens, switches and reloads tabs. Your URLs and settings stay in your browser. See the <a href="privacy.html">privacy policy</a>.</p></details>
+    <details><summary>What happens outside the scheduled hours?</summary><p>The rotation pauses and the current page stays on screen. It resumes on its own when the scheduled hours start again.</p></details>
+    <details><summary>Can I use Premium on another computer?</summary><p>Yes. On the other computer, open Settings, choose "Already paid? Log in" and enter the email you paid with.</p></details>
+    <details><summary>How do I cancel a subscription?</summary><p>Open the extension's Settings and choose "Manage subscription". Premium stays active until the end of the period you already paid for.</p></details>
+  </div>
+  <div id="billing">
+    <h2>Billing and refunds</h2>
+    <p>Monthly and yearly plans renew automatically until you cancel. You can cancel at any time from the extension, with no fee.</p>
+    <p>If Premium does not work for you, ask for a full refund within 14 days of your first payment or of your lifetime purchase. Renewals can be refunded within 14 days if Premium was not used after the renewal.</p>
+    <p>To ask for a refund, contact us with the email you paid with.</p>
+  </div>
+</div></section>
+
+<section class="contact" id="contact"><div class="wrap">
+  <h2>Contact</h2>
+  <p id="contactText"></p>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <span>© 2026 New Tab Rotation</span><a href="privacy.html">Privacy policy</a><a href="#billing">Billing and refunds</a><a href="#contact">Contact</a>
+</div></footer>
+
+<script>
+{
+  // Fill these in when you have them. Empty values show "coming soon" or the store contact text.
+  const CONTACT_EMAIL = '';
+  const EDGE_URL = '';
+  const CHROME_URL = '';
+
+  const plans = [
+    { name: 'Free', price: '$0', per: 'forever', items: ['Up to 3 pages', 'Display time and refresh per tab', 'Fullscreen and auto start'] },
+    { name: 'Monthly', price: '$2.99', per: 'per month', items: ['Unlimited pages', 'Schedule by hours and weekdays', 'Cancel anytime'] },
+    { name: 'Yearly', price: '$24.99', per: 'per year, about $2.08 a month', items: ['Everything in Monthly', 'Save 30% compared with monthly'], tag: 'Best value', best: true },
+    { name: 'Lifetime', price: '$49.99', per: 'one payment', items: ['Everything in Premium', 'No subscription', 'Good for company screens'] }
+  ];
+  document.getElementById('plans').innerHTML = plans.map(p => `
+    <div class="plan${p.best ? ' best' : ''}">${p.tag ? `<span class="tag">${p.tag}</span>` : ''}
+      <h3>${p.name}</h3><div class="price">${p.price}</div><div class="per">${p.per}</div>
+      <ul>${p.items.map(i => `<li>${i}</li>`).join('')}</ul>
+    </div>`).join('');
+
+  const store = (url, label) => url
+    ? `<a class="btn" href="${url}">Get it for ${label}</a>`
+    : `<span class="btn alt" aria-disabled="true">${label}: coming soon</span>`;
+  document.getElementById('stores').innerHTML = store(EDGE_URL, 'Microsoft Edge') + store(CHROME_URL, 'Google Chrome');
+
+  const c = document.getElementById('contactText');
+  c.innerHTML = CONTACT_EMAIL
+    ? `For support, billing, refunds or privacy requests, email <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>. We usually reply within 2 business days.`
+    : 'For support, billing, refunds or privacy requests, use the developer contact details on the New Tab Rotation page in the Microsoft Edge Add-ons store or the Chrome Web Store.';
+
+  // Hero mock-up: switch the active tab every 4 seconds, like the extension does.
+  const tabs = [...document.querySelectorAll('.tab')], panes = [...document.querySelectorAll('.pane')], timer = document.getElementById('timer');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let i = 0;
+  const show = n => {
+    tabs.forEach((t, k) => t.classList.toggle('on', k === n));
+    panes.forEach((p, k) => p.classList.toggle('on', k === n));
+    timer.classList.remove('run'); void timer.offsetWidth; if (!still) timer.classList.add('run');
+  };
+  show(0);
+  if (!still) setInterval(() => show(i = (i + 1) % tabs.length), 4000);
+}
+</script>
+</body>
+</html>
